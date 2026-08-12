@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Container } from "@/components/layout/container";
+import { CONTACT_DETAILS } from "@/lib/contact-details";
 
 export default function ContactPage() {
   return (
@@ -93,9 +94,9 @@ export default function ContactPage() {
                   <h3 className="text-2xl mb-8 text-[#173128] font-headline">Direct Communication</h3>
                   <div className="space-y-8">
                     {[
-                      { icon: "mail", label: "Email Inquiry", value: "hello@mpcinteriors.com", href: "mailto:hello@mpcinteriors.com" },
-                      { icon: "call", label: "Primary Contact", value: "+27 21 444 0000", href: "tel:+27214440000" },
-                      { icon: "chat", label: "WhatsApp Business", value: "+27 72 888 1234", href: "#" },
+                      { icon: "mail", label: "Email Inquiry", value: CONTACT_DETAILS.email, href: CONTACT_DETAILS.emailHref },
+                      { icon: "call", label: "Primary Contact", value: CONTACT_DETAILS.primaryPhone, href: CONTACT_DETAILS.primaryPhoneHref },
+                      { icon: "chat", label: "WhatsApp Business", value: CONTACT_DETAILS.whatsapp, href: CONTACT_DETAILS.whatsappHref },
                     ].map(({ icon, label, value, href }) => (
                       <div key={icon} className="flex items-start gap-4">
                         <span className="material-symbols-outlined text-[#8a4f31] mt-1">{icon}</span>
@@ -128,12 +129,12 @@ export default function ContactPage() {
         {/* Map / Location Section */}
         <section className="h-[500px] w-full relative">
           <div className="absolute inset-0 bg-[#173128]/10 z-10 pointer-events-none" />
-          <Image src="/images/stitch/contact/map-aerial.jpg" alt="Aerial view of Pretoria" fill className="object-cover grayscale opacity-60" sizes="100vw" />
+          <Image src="/images/stitch/contact/map-aerial.jpg" alt="Aerial location reference for the MPC Interior Solutions studio" fill className="object-cover grayscale opacity-60" sizes="100vw" />
           <div className="absolute inset-0 flex items-center justify-center z-20">
             <div className="bg-[#fdf9f5] p-8 rounded-sm shadow-xl max-w-sm text-center">
               <h3 className="text-xl mb-4 font-light italic font-headline">The Studio</h3>
-              <p className="text-[#424845] font-light mb-6 font-body">Pretoria, Gauteng,<br />South Africa</p>
-              <Link href="https://maps.google.com/?q=Pretoria,Gauteng,SouthAfrica" target="_blank" rel="noopener noreferrer" className="inline-block text-[#8a4f31] font-body text-xs uppercase tracking-widest border-b border-[#8a4f31] pb-1">
+              <p className="text-[#424845] font-light mb-6 font-body">{CONTACT_DETAILS.address}</p>
+              <Link href={CONTACT_DETAILS.mapsHref} target="_blank" rel="noopener noreferrer" className="inline-block text-[#8a4f31] font-body text-xs uppercase tracking-widest border-b border-[#8a4f31] pb-1">
                 Get Directions
               </Link>
             </div>

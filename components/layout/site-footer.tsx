@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_DETAILS } from "@/lib/contact-details";
 import { Container } from "./container";
 
 const NAV_LINKS = [
@@ -72,21 +73,40 @@ export function SiteFooter() {
               className="space-y-4 text-[#fdf9f5]/70 text-sm"
               style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
             >
-              <li>Pretoria, Gauteng, South Africa</li>
               <li>
                 <a
-                  href="mailto:hello@mpcinteriors.com"
+                  href={CONTACT_DETAILS.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#fcaf8a] transition-colors duration-300"
                 >
-                  hello@mpcinteriors.com
+                  {CONTACT_DETAILS.address}
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+27214440000"
+                  href={CONTACT_DETAILS.emailHref}
                   className="hover:text-[#fcaf8a] transition-colors duration-300"
                 >
-                  +27 21 444 0000
+                  {CONTACT_DETAILS.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT_DETAILS.primaryPhoneHref}
+                  className="hover:text-[#fcaf8a] transition-colors duration-300"
+                >
+                  {CONTACT_DETAILS.primaryPhone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT_DETAILS.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#fcaf8a] transition-colors duration-300"
+                >
+                  WhatsApp: {CONTACT_DETAILS.whatsapp}
                 </a>
               </li>
             </ul>

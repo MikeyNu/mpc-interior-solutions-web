@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CONTACT_DETAILS } from "@/lib/contact-details";
 
 export default function QuotePage() {
   return (
@@ -90,13 +91,17 @@ export default function QuotePage() {
               <p className="font-body text-sm text-[#424845]">Reach out to our curatorial team directly.</p>
             </div>
             <div className="flex flex-wrap gap-8">
-              <a href="mailto:hello@mpcinteriors.com" className="flex items-center gap-2 text-[#8a4f31] hover:text-[#1c1c19] transition-colors duration-400 group">
+              <a href={CONTACT_DETAILS.emailHref} className="flex items-center gap-2 text-[#8a4f31] hover:text-[#1c1c19] transition-colors duration-400 group">
                 <span className="material-symbols-outlined text-[20px]">mail</span>
                 <span className="font-body text-xs uppercase tracking-[0.1em] group-hover:underline underline-offset-4">Email Studio</span>
               </a>
-              <a href="tel:+27214440000" className="flex items-center gap-2 text-[#8a4f31] hover:text-[#1c1c19] transition-colors duration-400 group">
+              <a href={CONTACT_DETAILS.primaryPhoneHref} className="flex items-center gap-2 text-[#8a4f31] hover:text-[#1c1c19] transition-colors duration-400 group">
                 <span className="material-symbols-outlined text-[20px]">call</span>
                 <span className="font-body text-xs uppercase tracking-[0.1em] group-hover:underline underline-offset-4">Call Us</span>
+              </a>
+              <a href={CONTACT_DETAILS.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#8a4f31] hover:text-[#1c1c19] transition-colors duration-400 group">
+                <span className="material-symbols-outlined text-[20px]">chat</span>
+                <span className="font-body text-xs uppercase tracking-[0.1em] group-hover:underline underline-offset-4">WhatsApp</span>
               </a>
             </div>
           </div>
